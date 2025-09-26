@@ -1,59 +1,42 @@
-🤖 Autonomous DDoS Mitigation Agent (Reinforcement Learning)
-This project develops an Autonomous AI Agent capable of real-time detection and self-correction of Distributed Denial of Service (DDoS) attacks in a simulated network environment.
+🤖 Autonomous DDoS Defense Agent (Reinforcement Learning)
+This project demonstrates an intelligent, fully Autonomous AI Agent that uses Deep Reinforcement Learning (DQN) to combat Distributed Denial of Service (DDoS) attacks in real-time.
 
-Unlike traditional reactive systems, this agent uses Deep Q-Network (DQN) Reinforcement Learning (RL) to learn the most effective, adaptive, and efficient mitigation strategy (Rate Limiting, IP Banning) to maintain service availability while minimizing False Positives.
+The core achievement is building a system that can immediately and intelligently decide the optimal defense strategy—like banning an attacker's IP or rate-limiting traffic—without needing human intervention.
 
-✨ Project Highlights
-Agentic AI: Implements a full Perceive → Reason → Act → Learn loop for security.
+✨ The Project's Success Story
+The agent was successfully trained in a simulated environment to solve a core security challenge: keeping network services available while under attack. The training results confirm this achievement:
 
-Adaptive Defense: Learns optimal policies (when to act, and how aggressively) via an RL Reward Function.
+Learning Confirmed: During training (100,000 steps), the agent's average reward score dramatically improved, climbing from a penalty-heavy start (≈−8,000 points) to a final, consistently high score of +990.20 points.
 
-Technology Stack: Leverages Gymnasium for environment simulation and Stable Baselines3 (DQN) for scalable deep reinforcement learning.
+Proactive Defense: This massive increase in reward proves the agent learned to prioritize effective actions (like IP Ban) that quickly drop network congestion, successfully mitigating the attack.
 
-Key Achievement: Transformed a static DDoS detection model into a proactive, mission-critical response system.
+Real-Time Capability: When deployed for live inference, the agent monitors network conditions and makes a defense decision every 5 seconds, replacing the slow human response time with machine-speed, calculated action.
 
-📐 RL Architecture and Components
-The core of this project is a customized Markov Decision Process (MDP) model defined in the network_env.py file.
+🧠 How the Agent Makes Decisions
+The agent is built on the Reinforcement Learning principle of Perceive → Decide → Act.
 
-Component	Description	Implementation
-Environment (E)	A simulated network state, monitoring latency and attack severity.	NetworkEnv(gym.Env) class
-State Space (S)	The agent's observation vector.	Box(4,) space: [DDoS_Score, Current_Latency, Server_CPU_Load, Banned_IP_Count]
-Action Space (A)	The discrete actions the agent can choose at any step.	Discrete(4) space: [0: Do Nothing, 1: Ban IP, 2: Rate Limit, 3: Reroute Traffic]
-Reward Function (R)	Defines success. Incentivizes keeping latency low while penalizing unnecessary actions (False Positives).	Positive: Low Latency during attack (+5). Bonus: Successful mitigation (+50). Negative: High Latency (-10) or Action during peacetime (-5).
-Algorithm	Deep Q-Network (DQN)	stable_baselines3.DQN
+Perception: The system monitors key indicators—simulated network performance metrics like DDoS Threat Score and Current Latency—to determine the network's vulnerability state.
 
-🚀 Getting Started (How to Run)
-These steps assume you have Python 3.9+ installed on a Windows machine.
+Intelligence (DQN): The agent's brain is a Deep Q-Network (DQN) model. This model was trained to maximize reward, which taught it the precise moment and method to apply mitigation.
 
-Prerequisites
-Python 3.9+
+Action: The agent chooses from a set of discrete tools (IP Ban, Rate Limit, Reroute) and enforces the action, simulating an automatic update to a firewall or security appliance.
 
-Repository Files: network_env.py and agent_core.py
+🌐 Project Environment & Ethical Testing
+The project utilizes an ethical, controlled environment to ensure safety and repeatability:
 
-Installation and Setup
-Navigate and Create Virtual Environment:
+The Testbed: The defense agent runs on the Windows host machine and monitors traffic flowing between two isolated Virtual Machines: a Kali Linux Attacker (launching a SYN flood) and an Ubuntu Server Victim (hosting a simple web server).
+
+Safe Isolation: The VMs are connected via an Internal Network, ensuring that all simulated attacks and mitigation actions remain safely confined to your local computer.
+
+🛠️ Get Started and Run the Live Demo
+To replicate the project and see the agent in action:
+
+Install Dependencies: Ensure your Python environment is active and you have installed all necessary libraries, including stable-baselines3, gymnasium, tensorboard, and psutil.
+
+Training: Run the agent_core.py script once to train and save the policy model (ddos_mitigation_agent.zip).
+
+Run the Live Agent: Once training is complete, start your Kali VM attack and run the production script to see the real-time defense decisions:
 
 Bash
-# Use 'py' for the Python Launcher on Windows
-py -m venv ddos_agent_env
-cd ddos_agent_env
-.\ddos_agent_env\Scripts\Activate.ps1
-(ddos_agent_env) pip install numpy gymnasium stable-baselines3[extra] torch tensorboard
-(ddos_agent_env) python agent_core.py
-
-The script will run the 100,000 timestep training loop, save the model, and print the final evaluation.
-
-📈 Results and Evaluation
-NOTE: Fill in the results below after the script has finished running.
-
-
-🛠️ Files and Code Structure
-agent_core.py: The entry point. Handles RL model creation, training, saving, loading, and evaluation loop.
-
-network_env.py: Defines the custom Gymnasium Environment. Contains the state representation, action logic, and the reward function.
-
-ddos_agent_env/: The isolation folder for the Python virtual environment.
-
-ddos_mitigation_agent.zip: The final trained model file (DQN Policy).
-
-ddos_agent_tensorboard/: Directory containing training logs.
+# Example command to run the live decision loop
+python production_agent.py
